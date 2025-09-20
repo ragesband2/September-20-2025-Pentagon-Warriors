@@ -1,0 +1,228 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pentagon Warriors</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            padding: 20px;
+            background-color: #e6f7ff;
+            margin: 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #e6f7ff;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .image-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 150px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        img {
+            max-width: 100%;
+            max-height: 130px;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        img:hover {
+            transform: scale(1.05);
+        }
+        
+        .name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+            cursor: pointer;
+            transition: all 2s ease-in-out infinite;
+        }
+        
+        @keyframes colorChange {
+            0% { color: #3498db; filter: hue-rotate(0deg); }
+            25% { color: #e74c3c; filter: hue-rotate(90deg); }
+            50% { color: #f39c12; filter: hue-rotate(180deg); }
+            75% { color: #2ecc71; filter: hue-rotate(270deg); }
+            100% { color: #3498db; filter: hue-rotate(360deg); }
+        }
+        
+        @keyframes glowEffect {
+            0%, 100% { text-shadow: 0 0 5px currentColor; }
+            50% { text-shadow: 0 0 20px currentColor, 0 0 30px currentColor; }
+        }
+        
+        .animated-text {
+            animation: colorChange 4s linear infinite, glowEffect 2s ease-in-out infinite;
+        }
+        
+        .description {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .speech-bubble {
+            position: relative;
+            background: #fff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .speech-bubble::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 20px;
+            border-width: 10px 10px 0;
+            border-style: solid;
+            border-color: #fff transparent transparent;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Pentagon Warriors</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Image</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="name animated-text" onclick="speakText('Reinalyn')">Reinalyn</span></td>
+                    <td class="image-container" onclick="showImage('reinalyn')">
+                        <img id="reinalyn-img" src="https://picsum.photos/seed/reinalyn/200/150.jpg" alt="Reinalyn">
+                    </td>
+                    <td class="description">One of the Pentagon Warriors, always supportive and caring. Known for her loyalty and faithfulness.</td>
+                </tr>
+                <tr>
+                    <td><span class="name animated-text" onclick="speakText('Pearl')">Pearl</span></td>
+                    <td class="image-container" onclick="showImage('pearl')">
+                        <img id="pearl-img" src="https://picsum.photos/seed/pearl/200/150.jpg" alt="Pearl">
+                    </td>
+                    <td class="description">A dedicated member of our group, brings joy and positivity wherever she goes.</td>
+                </tr>
+                <tr>
+                    <td><span class="name animated-text" onclick="speakText('Veronica')">Veronica</span></td>
+                    <td class="image-container" onclick="showImage('veronica')">
+                        <img id="veronica-img" src="https://picsum.photos/seed/veronica/200/150.jpg" alt="Veronica">
+                    </td>
+                    <td class="description">Intelligent and wise, always there to offer guidance and support to the group.</td>
+                </tr>
+                <tr>
+                    <td><span class="name animated-text" onclick="speakText('Ricel')">Ricel</span></td>
+                    <td class="image-container" onclick="showImage('ricel')">
+                        <img id="ricel-img" src="https://picsum.photos/seed/ricel/200/150.jpg" alt="Ricel">
+                    </td>
+                    <td class="description">Our polygamy expert since grade school, always looking out for everyone's well-being.</td>
+                </tr>
+                <tr>
+                    <td><span class="name animated-text" onclick="speakText('Reychelle')">Reychelle</span></td>
+                    <td class="image-container" onclick="showImage('reychelle')">
+                        <img id="reychelle-img" src="https://picsum.photos/seed/reychelle/200/150.jpg" alt="Reychelle">
+                    </td>
+                    <td class="description">College friend who became an integral part of our journey, bringing creativity and fun.</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div id="speech-output" class="speech-bubble hidden"></div>
+    </div>
+
+    <script>
+        // Image showing functionality
+        function showImage(name) {
+            const img = document.getElementById(`${name}-img`);
+            img.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                img.style.transform = 'scale(1)';
+            }, 300);
+        }
+        
+        // Text-to-speech functionality
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.8;
+                utterance.pitch = 1.2;
+                utterance.volume = 0.8;
+                
+                // Change voice to female
+                const voices = speechSynthesis.getVoices();
+                const femaleVoice = voices.find(voice => voice.name.includes('Female')) || voices[0];
+                utterance.voice = femaleVoice;
+                
+                speechSynthesis.speak(utterance);
+                
+                // Show speech bubble
+                const output = document.getElementById('speech-output');
+                output.textContent = `Speaking: ${text}`;
+                output.classList.remove('hidden');
+                
+                // Hide after speaking
+                utterance.onend = () => {
+                    setTimeout(() => {
+                        output.classList.add('hidden');
+                    }, 1000);
+                };
+            } else {
+                alert('Sorry, your browser doesn\\'t support text-to-speech.');
+            }
+        }
+        
+        // Initialize voices
+        window.onload = function() {
+            if ('speechSynthesis' in window) {
+                speechSynthesis.onvoiceschanged = function() {};
+            }
+        };
+    </script>
+</body>
+</html>
